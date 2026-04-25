@@ -1,7 +1,7 @@
 ifeq ($(TARGET_HW_KEYMASTER_V03),true)
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(call is-vendor-board-platform,QCOM),true)
+ifneq ($(filter msm8960 msm8974 msm8226 msm8084 msm8916,$(TARGET_BOARD_PLATFORM)),)
 
 keymaster-def := -fvisibility=hidden -Wall
 ifeq ($(TARGET_BOARD_PLATFORM),msm8084)
